@@ -1,0 +1,64 @@
+﻿@model IEnumerable<BTOL.Models.tbl_Employee>
+@{
+    ViewBag.Title = "DSNV";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row">
+    <div class="col-md-3">
+        @Html.Action("SidebarPhongBan", "Home")
+    </div>
+
+    <h2>EMPLOYEE LIST</h2>
+
+    <p>
+        @Html.ActionLink("Thêm nhân viên", "ThemNV")<br />
+        @Html.ActionLink("Xem danh sách nhân viên và phòng ban", "DS_NVPB")
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.City)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Gender)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.City)
+                </td>
+                <td>
+                    <img src="@Url.Content("~/Content/images/" + item.Image)" width="120" />
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "SuaTTNV", new { id = item.Id }) |
+                    @Html.ActionLink("Details", "ChiTietNV", new { id = item.Id }) |
+                    @Html.ActionLink("Delete", "XoaNV", new { id = item.Id })
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

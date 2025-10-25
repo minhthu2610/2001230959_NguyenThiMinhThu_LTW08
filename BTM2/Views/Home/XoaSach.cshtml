@@ -1,0 +1,61 @@
+﻿@model BTM02.Models.SACH
+
+@{
+    ViewBag.Title = "XoaSach";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>XÁC NHẬN THÔNG TIN SÁCH CẦN XÓA</h2>
+
+<h3>Bạn có chắc chắc xóa quyển sách này?</h3>
+
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 600px;">
+    <div style="display: flex;">
+        <div style="width: 150px; font-weight: bold;">Tên sách:</div>
+        <div>@Html.DisplayFor(model => model.TENSACH)</div>
+    </div>
+
+    <div style="display: flex;">
+        <div style="width: 150px; font-weight: bold;">Giá bán:</div>
+        <div>@String.Format("{0:0,0}", Model.GIABAN) VND</div>
+    </div>
+
+    <div style="display: flex;">
+        <div style="width: 150px; font-weight: bold;">Mô tả:</div>
+        <div>@Html.DisplayFor(model => model.MOTA)</div>
+    </div>
+
+    <div style="display: flex;">
+        <div style="width: 150px; font-weight: bold;">Ảnh bìa:</div>
+        <div>
+            <img src="@Url.Content("~/Content/images/" + Model.ANHBIA)" style="width:120px;" />
+        </div>
+    </div>
+
+    <div style="display: flex;">
+        <div style="width: 150px; font-weight: bold;">Ngày cập nhật:</div>
+        <div>@String.Format("{0:dd/MM/yyyy}", Model.NGAYCAPNHAT)</div>
+    </div>
+
+    <div style="display: flex;">
+        <div style="width: 150px; font-weight: bold;">Số lượng bán:</div>
+        <div>@Html.DisplayFor(model => model.SOLUONGBAN)</div>
+    </div>
+
+    <div style="display: flex;">
+        <div style="width: 150px; font-weight: bold;">Chủ đề:</div>
+        <div>@Html.DisplayFor(model => model.CHUDE.TENCHUDE)</div>
+    </div>
+
+    <div style="display: flex;">
+        <div style="width: 150px; font-weight: bold;">Nhà xuất bản:</div>
+        <div>@Html.DisplayFor(model => model.NHAXUATBAN.TENNXH)</div>
+    </div>
+</div>
+
+<hr />
+
+<p>
+    @Html.ActionLink("Edit", "SuaSach", new { id = Model.MASACH }) |
+    @Html.ActionLink("Back to List", "DMSach")
+</p>

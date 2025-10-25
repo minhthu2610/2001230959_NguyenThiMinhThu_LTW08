@@ -1,0 +1,31 @@
+﻿@model BTOL.Models.tbl_Employee
+
+@{
+    ViewBag.Title = "ChiTietNV";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>THÔNG TIN CHI TIẾT NHÂN VIÊN</h2>
+
+<hr />
+
+<div style="display: flex; align-items: flex-start; gap: 40px; margin-top: 20px;">
+    <div style="text-align: center;">
+        <img src="@Url.Content("~/Content/images/" + Model.Image)" style="width:150px; border-radius:8px;" />
+        <p><strong>Mã NV:</strong> @Html.DisplayFor(model => model.Id)</p>
+    </div>
+
+    <div style="line-height: 1.8;">
+        <p><strong>Tên nhân viên:</strong> @Html.DisplayFor(model => model.Name)</p>
+        <p><strong>Giới tính:</strong> @Html.DisplayFor(model => model.Gender)</p>
+        <p><strong>Thành phố:</strong> @Html.DisplayFor(model => model.City)</p>
+        <p><strong>Mã phòng ban:</strong> @Html.DisplayFor(model => model.DepID)</p>
+    </div>
+</div>
+
+<hr />
+
+<p>
+    @Html.ActionLink("Sửa", "SuaTTNV", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "DSNV")
+</p>

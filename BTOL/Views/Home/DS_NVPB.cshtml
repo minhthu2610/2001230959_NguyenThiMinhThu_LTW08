@@ -1,0 +1,47 @@
+﻿@model IEnumerable<BTOL.Models.tbl_Employee>
+
+@{
+    ViewBag.Title = "DS_NVPB";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>BẢNG EMPLOYEE-DEPARTMENT</h2>
+
+<p>
+    @Html.ActionLink("Thêm nhân viên mới", "ThemNV", "Home", null)
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Mã NV</th>
+            <th>Họ Tên</th>
+            <th>Giới Tính</th>
+            <th>Thành Phố</th>
+            <th>Phòng Ban</th>
+            <th>Ảnh</th>
+            <th>Tác vụ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var nv in Model)
+        {
+            <tr>
+                <td>@nv.Id</td>
+                <td>@nv.Name</td>
+                <td>@nv.Gender</td>
+                <td>@nv.City</td>
+                <td>@(nv.tbl_Department != null ? nv.tbl_Department.Name : "")</td>
+                <td>
+                    <img src="@Url.Content("~/Content/images/" + nv.Image)" style="width:80px; height:80px;" />
+                </td>
+                <td>
+                    @Html.ActionLink("Chi tiết", "ChiTietNV", new { id = nv.Id }) |
+                    @Html.ActionLink("Sửa", "SuaTTNV", new { id = nv.Id }) |
+                    @Html.ActionLink("Xóa", "XoaNV", new { id = nv.Id })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@Html.ActionLink("Back to List", "DSNV")
